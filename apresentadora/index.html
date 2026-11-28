@@ -376,7 +376,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <script>
 // Link do checkout da Hotmart (com os order bumps configurados lá). Troque quando o produto existir.
-const CHECKOUT = "https://pay.hotmart.com/T108644949C?checkoutMode=10";
+const CHECKOUT = "https://pay.hotmart.com/T108644949C?checkoutMode=10&sck=pagina";
 document.querySelectorAll(".js-checkout").forEach(a => {
   if (!a.closest(".heroi")) a.href = CHECKOUT;
 });
