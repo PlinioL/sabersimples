@@ -1,0 +1,83 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8 programas grátis para vídeo com IA</title>
+<meta name="description" content="Os 8 programas grátis do GitHub que a Saber Simples usa para fazer vídeo com IA no computador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#0b1f45;--card:#0a1a38;--ciano:#5ad1f0;--texto:#eef4ff;--suave:#b7c6e0}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#1d4f9c,#0b1f45 420px);color:var(--texto);font:500 17px/1.55 Montserrat,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 16px 60px}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.1;margin:.2em 0}.selo{display:inline-block;border:2px solid var(--ciano);color:var(--ciano);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px}
+.intro{color:var(--suave)}.card{display:flex;gap:16px;background:var(--card);border:1px solid #2a4f8f;border-radius:20px;padding:20px;margin:18px 0}
+.num{flex:0 0 44px;height:44px;border-radius:50%;background:var(--ciano);color:#0b1f45;font-weight:800;display:grid;place-items:center;font-size:20px}
+h2{margin:0 0 4px;font-size:24px}.repo{color:var(--ciano);word-break:break-all;font-size:15px}p{margin:.6em 0}
+.precisa{color:var(--suave)}.dica{border-left:3px solid var(--ciano);padding-left:12px}
+.curso{margin-top:34px;background:#ffd000;color:#121214;border-radius:22px;padding:24px}.curso h2{color:#121214}
+.btn{display:inline-block;margin-top:10px;background:#121214;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:14px}
+footer{margin-top:30px;color:var(--suave);font-size:14px}
+</style></head><body><main>
+<span class="selo">guia do post · @sabersimplescursos</span>
+<h1>8 programas grátis para fazer vídeo com IA no computador</h1>
+<p class="intro">Todos são de código aberto, sem mensalidade, e usamos todos aqui de verdade. A ordem é a ordem para começar: instale o WanGP primeiro, porque os três seguintes rodam dentro dele. Os de imagem, vídeo e voz pedem placa de vídeo NVIDIA; os três últimos rodam em qualquer computador.</p>
+
+<article class="card"><div class="num">1</div><div>
+<h2>WanGP</h2>
+<a class="repo" href="https://github.com/deepbeepmeep/WanGP" target="_blank" rel="noopener">github.com/deepbeepmeep/WanGP ↗</a>
+<p>A central de tudo. Instala os modelos de imagem e vídeo no seu computador e abre uma tela no navegador para usar. Os programas 2, 3 e 4 rodam dentro dele.</p>
+<p class="precisa"><b>Precisa de:</b> Placa de vídeo NVIDIA. Foi feito para placa modesta, só fica mais lento.</p>
+<p class="dica"><b>O que aprendemos usando:</b> Comece por aqui. Siga o passo de instalação do próprio repositório (tem instalador para Windows) e teste primeiro um modelo de imagem.</p>
+</div></article>
+<article class="card"><div class="num">2</div><div>
+<h2>Z-Image</h2>
+<a class="repo" href="https://github.com/Tongyi-MAI/Z-Image" target="_blank" rel="noopener">github.com/Tongyi-MAI/Z-Image ↗</a>
+<p>Foto realista ou desenho a partir de um texto.</p>
+<p class="precisa"><b>Precisa de:</b> Placa de vídeo NVIDIA (use dentro do WanGP).</p>
+<p class="dica"><b>O que aprendemos usando:</b> Achou o rosto certo? Guarde o número da semente. Com ele você repete a pessoa e muda só o cenário.</p>
+</div></article>
+<article class="card"><div class="num">3</div><div>
+<h2>LTX-2</h2>
+<a class="repo" href="https://github.com/Lightricks/LTX-2" target="_blank" rel="noopener">github.com/Lightricks/LTX-2 ↗</a>
+<p>Transforma a foto em vídeo e já gera o som junto.</p>
+<p class="precisa"><b>Precisa de:</b> Placa NVIDIA com bastante memória (use dentro do WanGP).</p>
+<p class="dica"><b>O que aprendemos usando:</b> Peça uma ação por vídeo. Duas ações no mesmo pedido costumam sair embaralhadas.</p>
+</div></article>
+<article class="card"><div class="num">4</div><div>
+<h2>Qwen-Image-Edit</h2>
+<a class="repo" href="https://github.com/QwenLM/Qwen-Image" target="_blank" rel="noopener">github.com/QwenLM/Qwen-Image ↗</a>
+<p>Edita a foto com uma frase: troca a roupa, o fundo ou um objeto.</p>
+<p class="precisa"><b>Precisa de:</b> Placa de vídeo NVIDIA (use dentro do WanGP).</p>
+<p class="dica"><b>O que aprendemos usando:</b> Diga o que fica, não só o que muda: &quot;mantenha o rosto e a roupa, troque só o fundo&quot;.</p>
+</div></article>
+<article class="card"><div class="num">5</div><div>
+<h2>VoxCPM2</h2>
+<a class="repo" href="https://github.com/OpenBMB/VoxCPM" target="_blank" rel="noopener">github.com/OpenBMB/VoxCPM ↗</a>
+<p>Narração com voz natural em português e clone de voz a partir de um áudio curto.</p>
+<p class="precisa"><b>Precisa de:</b> Placa de vídeo NVIDIA. Sem pagar por caractere.</p>
+<p class="dica"><b>O que aprendemos usando:</b> Para clonar, use um áudio limpo, sem música e sem eco. Clone só a sua voz, ou com autorização da pessoa.</p>
+</div></article>
+<article class="card"><div class="num">6</div><div>
+<h2>faster-whisper</h2>
+<a class="repo" href="https://github.com/SYSTRAN/faster-whisper" target="_blank" rel="noopener">github.com/SYSTRAN/faster-whisper ↗</a>
+<p>Transcreve a fala e marca o tempo de cada palavra. É a base da legenda automática.</p>
+<p class="precisa"><b>Precisa de:</b> Roda até sem placa de vídeo, só mais devagar.</p>
+<p class="dica"><b>O que aprendemos usando:</b> Use para conferir se a voz de IA falou certo antes de publicar. Ela às vezes troca uma palavra.</p>
+</div></article>
+<article class="card"><div class="num">7</div><div>
+<h2>FFmpeg</h2>
+<a class="repo" href="https://github.com/FFmpeg/FFmpeg" target="_blank" rel="noopener">github.com/FFmpeg/FFmpeg ↗</a>
+<p>O canivete do vídeo: corta, junta, troca o áudio, muda o formato e o tamanho.</p>
+<p class="precisa"><b>Precisa de:</b> Qualquer computador. Baixe pronto em ffmpeg.org.</p>
+<p class="dica"><b>O que aprendemos usando:</b> Não decore comando. Peça ao ChatGPT ou ao Claude: &quot;me dá o comando do FFmpeg para...&quot;.</p>
+</div></article>
+<article class="card"><div class="num">8</div><div>
+<h2>yt-dlp</h2>
+<a class="repo" href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">github.com/yt-dlp/yt-dlp ↗</a>
+<p>Baixa vídeo do YouTube, do Instagram e do TikTok para você estudar a referência.</p>
+<p class="precisa"><b>Precisa de:</b> Qualquer computador.</p>
+<p class="dica"><b>O que aprendemos usando:</b> Estude o ritmo de um vídeo que deu certo. Repostar o vídeo dos outros derruba a conta e fere direito autoral.</p>
+</div></article>
+<section class="curso"><h2>Não quer instalar nada?</h2>
+<p>No curso <b>Sua Apresentadora de IA</b> você cria uma apresentadora que fala português usando só o navegador, com o pedido pronto para copiar em cada aula. 21 aulas curtas, em português.</p>
+<a class="btn" href="https://pay.hotmart.com/T108644949C?checkoutMode=10&amp;sck=ig|dm|ferramentas">Quero conhecer o curso</a></section>
+<footer>Estrelas e licenças conferidas no GitHub em 29/11/2026. Cada programa tem a sua licença; leia antes de usar em trabalho comercial.</footer>
+</main></body></html>
