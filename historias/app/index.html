@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pedido pronto em inglês · Histórias Infantis com IA</title>
+<meta name="claude:search" content="Miniapp de celular do curso Histórias Infantis com IA que monta, em inglês, os pedidos do curso para o Google Flow a partir de escolhas em português: personagem novo, personagem a partir do brinquedo do filho, ficha de vistas, cena da história e animação com fala. Mostra o pedido pronto para copiar e a tradução em português. Papel claro com amarelo de ipê.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE: de mãe e pai para mãe e pai; carinhoso e prático, nada técnico.
+  IDEA: o bilhete do pedido: você escolhe em português, o bilhete sai escrito em inglês, pronto para colar no Flow.
+  PICTURE: o bilhete grande, inglês em cima, tradução embaixo; escolhas viram fichas redondas.
+  COLOUR and TYPE: cores da página do curso (papel #fdf7ec, ipê #ffc93c, noite #16213a); Baloo 2 no título, Figtree no resto.
+  LAYOUT: uma coluna no celular; no computador, escolhas à esquerda e bilhete fixo à direita.
+  Pedidos: os do caderno do curso (aulas 7, 8, 8b e 15), testados no Flow. Não inventar pedido novo aqui sem testar.
+*/
+:root{color-scheme:light;--papel:#fdf7ec;--papel2:#f5ead4;--linha:#e6d6b5;--ipe:#ffc93c;--ipe2:#c08a00;--noite:#16213a;--texto:#1c2233;--suave:#5a5f6e;--cerrado:#3f7d5c;--rosa:#f28fb5}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--papel);color:var(--texto);font:16px/1.5 "Figtree","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.topo{padding:28px max(5vw,16px) 8px;max-width:1120px;margin:auto}
+.topo small{color:var(--ipe2);font-weight:700;font-size:13px}
+h1{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(30px,6.4vw,46px);line-height:1.02;margin:6px 0 8px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--cerrado)}
+.topo p{color:var(--suave);max-width:58ch}
+main{max-width:1120px;margin:auto;padding:18px max(5vw,16px) 60px;display:grid;gap:26px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.bilhete-col{position:sticky;top:18px}}
+fieldset{border:0;margin-bottom:20px}
+fieldset[hidden]{display:none}
+legend{font-weight:700;font-size:17px;margin-bottom:10px}
+legend span{color:var(--suave);font-weight:400;font-size:14px}
+.fichas{display:flex;flex-wrap:wrap;gap:8px}
+.ficha{appearance:none;border:1.5px solid var(--linha);background:#fff;color:var(--texto);border-radius:999px;padding:10px 16px;min-height:44px;font:inherit;font-size:15px;cursor:pointer}
+.ficha:hover{border-color:var(--ipe2)}
+.ficha[aria-pressed=true]{background:var(--ipe);border-color:var(--ipe2);font-weight:700}
+.ficha:focus-visible,.botao:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--noite);outline-offset:2px}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modo .ficha{border-radius:16px;text-align:left;padding:12px 14px;line-height:1.25}
+.modo .ficha b{display:block;font-size:16px}
+.modo .ficha i{font-style:normal;font-size:13px;color:var(--suave)}
+.modo .ficha[aria-pressed=true] i{color:var(--texto)}
+input[type=text]{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--linha);background:#fff;color:var(--texto);font:16px "Figtree",sans-serif;padding:10px 14px}
+.conta{font-size:13px;color:var(--suave);margin-top:6px}
+.conta.passou{color:#b3261e;font-weight:700}
+.aviso{margin-top:10px;font-size:14px;color:#5b4300;background:rgba(255,201,60,.22);border-left:3px solid var(--ipe2);padding:8px 12px;border-radius:0 8px 8px 0}
+.aviso:empty{display:none}
+.bilhete{background:var(--noite);color:#fff;border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(22,33,58,.28)}
+.bilhete h2{font-size:14px;font-weight:700;color:var(--ipe);margin-bottom:8px}
+.en{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;line-height:1.55;background:#fff;color:var(--texto);border-radius:12px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.botao{appearance:none;border:0;cursor:pointer;width:100%;min-height:50px;margin-top:12px;border-radius:999px;background:var(--ipe);color:var(--noite);font:800 19px "Baloo 2",sans-serif;box-shadow:0 6px 0 var(--ipe2)}
+.botao:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ipe2)}
+.botao.feito{background:var(--cerrado);color:#fff;box-shadow:0 6px 0 #2a5a40}
+.botao.leve{background:#fff;box-shadow:0 6px 0 #c9bfa9;font-size:16px;min-height:44px}
+.pt{margin-top:18px;font-size:15px;color:#d6dbe8}
+.pt b{color:#fff}
+.passos{margin-top:16px;padding-top:14px;border-top:1px dashed #3c4a6b;font-size:14px;color:#d6dbe8}
+.passos b{color:#fff}
+.passos ol{padding-left:20px;display:grid;gap:4px;margin-top:4px}
+.ajuste{margin-top:16px;padding-top:14px;border-top:1px dashed #3c4a6b}
+.ajuste p{font-size:14px;color:#d6dbe8;margin-bottom:8px}
+.ajuste[hidden]{display:none}
+.livre{margin-top:28px;background:#fff;border:1.5px solid var(--linha);border-radius:20px;padding:20px}
+.livre h2{font-family:"Baloo 2",sans-serif;font-size:24px;line-height:1.1;margin-bottom:6px}
+.livre p{color:var(--suave);font-size:15px}
+textarea{width:100%;margin-top:12px;min-height:90px;border-radius:12px;border:1.5px solid var(--linha);background:var(--papel);color:var(--texto);font:16px/1.5 "Figtree",sans-serif;padding:12px;resize:vertical}
+footer{max-width:1120px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--suave);font-size:13px}
+@media (prefers-reduced-motion:reduce){.botao:active{transform:none}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <small>Histórias Infantis com IA · ferramenta do curso</small>
+  <h1>Escolha em português. <em>O pedido sai em inglês.</em></h1>
+  <p>Toque nas opções. O pedido para o Google Flow aparece montado, pronto para copiar e colar. Embaixo dele vem a tradução, para você saber o que está pedindo.</p>
+</header>
+
+<main>
+  <div>
+    <fieldset><legend>1. O que você vai fazer no Flow?</legend>
+      <div class="modo" id="modo"></div>
+      <p class="aviso" id="avisoModo"></p></fieldset>
+    <fieldset id="fsNome"><legend>Nome do personagem</legend>
+      <input type="text" id="nome" maxlength="24" autocomplete="off" placeholder="Ex.: Tito"></fieldset>
+    <fieldset id="fsGenero"><legend>É ele ou ela?</legend><div class="fichas" id="genero"></div></fieldset>
+    <fieldset id="fsBicho"><legend>O que ele é</legend><div class="fichas" id="bicho"></div></fieldset>
+    <fieldset id="fsCor"><legend>As cores</legend><div class="fichas" id="cor"></div></fieldset>
+    <fieldset id="fsPeca"><legend>A peça que nunca tira <span>(é ela que faz o rosto não mudar)</span></legend><div class="fichas" id="peca"></div></fieldset>
+    <fieldset id="fsLugar"><legend>Onde ele está</legend><div class="fichas" id="lugar"></div></fieldset>
+    <fieldset id="fsCenario"><legend>O lugar da cena</legend><div class="fichas" id="cenario"></div></fieldset>
+    <fieldset id="fsAcao"><legend>O que ele está fazendo</legend><div class="fichas" id="acao"></div></fieldset>
+    <fieldset id="fsMov"><legend>O que acontece na cena</legend><div class="fichas" id="mov"></div></fieldset>
+    <fieldset id="fsVoz"><legend>Quem fala</legend><div class="fichas" id="voz"></div></fieldset>
+    <fieldset id="fsFala"><legend>A fala <span>(em português, até 20 palavras)</span></legend>
+      <input type="text" id="fala" autocomplete="off" placeholder="Ex.: Oi, Sofia! Hoje eu vim brincar com você.">
+      <p class="conta" id="conta"></p></fieldset>
+  </div>
+
+  <div class="bilhete-col">
+    <div class="bilhete">
+      <h2 id="tituloBilhete">Seu pedido em inglês</h2>
+      <div class="en" id="en"></div>
+      <button class="botao" id="copiar" type="button">Copiar o pedido</button>
+      <p class="pt" id="pt"></p>
+      <div class="passos" id="passos"></div>
+      <div class="ajuste" id="ajuste" hidden>
+        <p><b>Saiu com cara de foto de brinquedo?</b> Cole este ajuste na mesma imagem:</p>
+        <div class="en" id="enAjuste"></div>
+        <button class="botao leve" id="copiarAjuste" type="button">Copiar o ajuste</button>
+      </div>
+    </div>
+
+    <section class="livre">
+      <h2>Quer uma cena que não está aqui?</h2>
+      <p>Escreva em português. O app monta uma mensagem para você colar no ChatGPT ou no Gemini, que devolve o pedido em inglês já com as regras do curso.</p>
+      <textarea id="livre" placeholder="Ex.: o Tito dentro de uma cabana de lençol, com uma lanterna, à noite"></textarea>
+      <button class="botao leve" id="copiarLivre" type="button">Copiar a mensagem para o ChatGPT</button>
+    </section>
+  </div>
+</main>
+
+<footer>Regras do curso: a imagem é grátis no Flow, refaça quantas vezes quiser; animar custa 10 créditos por cena. Toda imagem nova do personagem leva a referência anexada. Nenhum pedido aqui pede letra dentro da imagem, e personagem de desenho famoso fica de fora.</footer>
+
+<script>
+{
+const ESTILO = "Soft 3D animated children's cartoon style, rounded shapes, gentle subsurface lighting, pastel colors, original style (not Pixar, not Disney, not any existing studio).";
+const MODOS = [
+  {id:"nasce", t:"Personagem novo", s:"a 1ª imagem · grátis", aula:"7"},
+  {id:"brinquedo", t:"Do brinquedo do seu filho", s:"a partir da foto · grátis", aula:"8b"},
+  {id:"ficha", t:"Ficha de vistas", s:"frente, lado e costas · grátis", aula:"7"},
+  {id:"cena", t:"Cena da história", s:"o personagem no lugar · grátis", aula:"8"},
+  {id:"animar", t:"Animar com fala", s:"a cena se mexe · 10 créditos", aula:"15"}
+];
+const CAMPOS = {nasce:["Nome","Genero","Bicho","Cor","Peca","Lugar"], brinquedo:["Lugar"], ficha:["Nome"],
+  cena:["Nome","Genero","Cenario","Acao"], animar:["Genero","Mov","Voz","Fala"]};
+const GENEROS = [{id:"m", pt:"Ele"}, {id:"f", pt:"Ela"}];
+const BICHOS = [
+  {id:"tatu", pt:"Tatu-bola", ptl:"um pequeno tatu-bola", en:"armadillo"},
+  {id:"coelho", pt:"Coelhinho", ptl:"um pequeno coelho", en:"bunny"},
+  {id:"urso", pt:"Ursinho", ptl:"um pequeno urso", en:"bear cub"},
+  {id:"dragao", pt:"Dragãozinho", ptl:"um pequeno dragão", en:"baby dragon"},
+  {id:"gato", pt:"Gatinho", ptl:"um pequeno gato", en:"kitten"},
+  {id:"cao", pt:"Cachorrinho", ptl:"um pequeno cachorro", en:"puppy"},
+  {id:"elefante", pt:"Elefantinho", ptl:"um pequeno elefante", en:"baby elephant"},
+  {id:"coruja", pt:"Corujinha", ptl:"uma pequena coruja", en:"owl"},
+  {id:"tartaruga", pt:"Tartaruguinha", ptl:"uma pequena tartaruga", en:"turtle"}
+];
+const CORES = [
+  {id:"caramelo", pt:"Caramelo", ptl:"caramelo com a barriga creme", en:"caramel brown with a cream belly"},
+  {id:"laranja", pt:"Laranja", ptl:"laranja com a barriga amarela", en:"bright orange with a soft yellow belly"},
+  {id:"cinza", pt:"Cinza-azulado", ptl:"cinza-azulado com a barriga clara", en:"soft blue-grey with a light belly"},
+  {id:"branco", pt:"Branco com manchas", ptl:"branco com manchas marrons", en:"white with small brown spots"},
+  {id:"verde", pt:"Verde-claro", ptl:"verde-claro com a barriga creme", en:"light green with a cream belly"},
+  {id:"rosa", pt:"Rosa-claro", ptl:"rosa-claro com a barriga branca", en:"pale pink with a white belly"}
+];
+const PECAS = [
+  {id:"cachecol", pt:"Cachecol listrado", ptl:"um cachecol listrado vermelho", en:"a red striped scarf"},
+  {id:"bone", pt:"Boné azul", ptl:"um boné azul", en:"a small blue cap"},
+  {id:"mochila", pt:"Mochila amarela", ptl:"uma mochilinha amarela", en:"a small yellow backpack"},
+  {id:"laco", pt:"Laço rosa", ptl:"um laço rosa na cabeça", en:"a pink bow on the head"},
+  {id:"botas", pt:"Botas de chuva", ptl:"botas de chuva verdes", en:"green rain boots"},
+  {id:"oculos", pt:"Óculos redondos", ptl:"óculos redondos", en:"round glasses"}
+];
+const LUGARES = [
+  {id:"quintal", pt:"Quintal", ptl:"num quintal ensolarado com grama e flores", en:"in a sunny backyard with green grass and flowers"},
+  {id:"quarto", pt:"Quarto", ptl:"num quarto aconchegante", en:"in a cozy bedroom with soft warm light"},
+  {id:"parque", pt:"Parque", ptl:"num parque com árvores altas", en:"in a park with tall green trees"},
+  {id:"floresta", pt:"Beira da floresta", ptl:"na beira de uma floresta calma, com cogumelos", en:"at the edge of a calm, friendly forest with small mushrooms"},
+  {id:"praia", pt:"Praia", ptl:"numa praia calma de areia fofa", en:"on a calm beach with soft sand"}
+];
+const CENARIOS = [
+  {id:"quarto", pt:"Quarto", ptl:"Um quarto aconchegante com caminha, tapete redondo e brinquedos de pelúcia, luz quente de abajur", en:"A cozy bedroom with a small bed, a round rug and soft plush toys, warm lamp light"},
+  {id:"quintal", pt:"Quintal", ptl:"Um quintal ensolarado com grama, flores coloridas e uma cerquinha de madeira, luz da manhã", en:"A sunny backyard with green grass, colorful flowers and a small wooden fence, soft morning light"},
+  {id:"vo", pt:"Cozinha da vó", ptl:"A cozinha da vó, com mesa de madeira, bolo no prato e janela com cortina, luz da tarde", en:"Grandma's cozy kitchen with a wooden table, a cake on a plate and a window with curtains, warm afternoon light"},
+  {id:"escola", pt:"Escola", ptl:"Uma sala de aula infantil com mesinhas coloridas, lápis de cor e desenhos na parede, luz clara", en:"A bright preschool classroom with small colorful tables, crayons and simple drawings on the wall, soft daylight"},
+  {id:"parque", pt:"Parquinho", ptl:"Um parquinho com balanço, escorregador e árvores, luz de fim de tarde", en:"A small playground with a swing, a slide and green trees, warm late afternoon light"},
+  {id:"noite", pt:"Noite estrelada", ptl:"Uma janela aberta para um céu de estrelas, quarto em penumbra, luz suave da lua", en:"An open window to a starry sky, a dim cozy bedroom, soft moonlight"}
+];
+const ACOES = [
+  {id:"acena", pt:"Acenando", ptl:"Ele acena com um sorriso grande", en:"He waves hello with a big warm smile"},
+  {id:"pula", pt:"Pulando", ptl:"Ele pula de alegria", en:"He jumps happily"},
+  {id:"le", pt:"Lendo um livro", ptl:"Ele está sentado lendo um livro de figuras", en:"He sits and looks at a picture book"},
+  {id:"bolo", pt:"Comendo bolo", ptl:"Ele come um pedaço de bolo, feliz", en:"He happily eats a small slice of cake"},
+  {id:"abraca", pt:"Abraçando a pelúcia", ptl:"Ele abraça um travesseiro macio", en:"He hugs a soft pillow"},
+  {id:"dorme", pt:"Dormindo", ptl:"Ele dorme tranquilo", en:"He sleeps peacefully"},
+  {id:"susto", pt:"Surpreso", ptl:"Ele olha surpreso, de olhos arregalados", en:"He looks surprised, eyes wide, not scared"}
+];
+const MOVS = [
+  {id:"acena", pt:"Acena e sorri", ptl:"Ele acena e sorri", en:"He waves hello and smiles"},
+  {id:"pula", pt:"Pula no lugar", ptl:"Ele pula de alegria no lugar", en:"He jumps happily in place"},
+  {id:"anda", pt:"Anda devagar", ptl:"Ele anda devagar para a frente", en:"He walks slowly forward"},
+  {id:"boceja", pt:"Boceja e fecha os olhos", ptl:"Ele boceja e fecha os olhos devagar", en:"He yawns and slowly closes his eyes"},
+  {id:"ri", pt:"Ri feliz", ptl:"Ele ri, feliz", en:"He laughs happily"}
+];
+const VOZES = [
+  {id:"menino", pt:"Voz de menino", ptl:"voz infantil doce de menino de uns seis anos", en:"a small, sweet child voice, a young boy about six years old"},
+  {id:"menina", pt:"Voz de menina", ptl:"voz de menina alegre", en:"a fast, cheerful, high young girl voice"},
+  {id:"avo", pt:"A avó", ptl:"voz doce e calorosa de idosa", en:"a gentle, warm, sweet elderly grandmother voice"},
+  {id:"narradora", pt:"Narradora", ptl:"só voz por cima, voz calma de contadora de histórias", en:"narra"}
+];
+
+const est = {modo:"nasce", nome:"", genero:"m", bicho:"tatu", cor:"caramelo", peca:"cachecol", lugar:"quintal", cenario:"quarto", acao:"acena", mov:"acena", voz:"menino", fala:""};
+try { Object.assign(est, JSON.parse(localStorage.getItem("pedido-historias") || "{}")); } catch (e) {}
+const $ = id => document.getElementById(id);
+const achar = (lista, id) => lista.find(x => x.id === id) || lista[0];
+const nomeEn = () => est.nome.trim() || "[NAME]";
+const nomePt = () => est.nome.trim() || "[nome]";
+// troca He/His pelo feminino quando é "ela"
+const gen = s => est.genero === "f" ? s.replace(/\bHe\b/g, "She").replace(/\bhe\b/g, "she").replace(/\bHis\b/g, "Her").replace(/\bhis\b/g, "her") : s;
+const genPt = s => est.genero === "f" ? s.replace(/^Ele\b/, "Ela") : s;
+const palavras = s => (s.trim().match(/\S+/g) || []).length;
+
+function fichas(el, lista, chave) {
+  el.innerHTML = lista.map(x => `<button type="button" class="ficha" data-v="${x.id}" aria-pressed="${est[chave] === x.id}">${x.pt}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if (!b) return; est[chave] = b.dataset.v; desenhar(); };
+}
+
+const IMG_PASSOS = (ref) => `<b>No Flow:</b><ol><li>Escolha <b>Imagem</b> (Nano Banana, 0 crédito) e o formato <b>9:16</b> no ajuste do Flow: escrever "9:16" no pedido não muda o formato.</li>${ref}<li>Cole o pedido e gere. Não gostou? Gere de novo, é grátis.</li><li>Confira a imagem ampliada: patas, olhos e nenhuma letra.</li><li><b>Baixar</b> em <b>2K</b>.</li></ol>`;
+const COM_REF = `<li>Toque no <b>+</b> e anexe a <b>referência</b> do personagem antes de colar o pedido.</li>`;
+
+function montar() {
+  const b = achar(BICHOS, est.bicho), c = achar(CORES, est.cor), p = achar(PECAS, est.peca), l = achar(LUGARES, est.lugar);
+  const ce = achar(CENARIOS, est.cenario), a = achar(ACOES, est.acao), m = achar(MOVS, est.mov), v = achar(VOZES, est.voz);
+  if (est.modo === "nasce") return {titulo:"Seu personagem novo, em inglês",
+    en:`${ESTILO} An original cute character: ${nomeEn()}, a small ${b.en}, ${c.en}, wearing ${p.en}. ${gen("He")} stands ${l.en}. Full body, centered, friendly gentle expression, safe and comforting for preschool children. No text. Vertical 9:16.`,
+    pt:`<b>Em português:</b> Estilo 3D infantil original, não Pixar nem Disney. Um personagem fofo e original: ${nomePt()}, ${b.ptl}, ${c.ptl}, usando ${p.ptl}. ${est.genero === "f" ? "Ela" : "Ele"} está ${l.ptl}. Corpo inteiro, no centro, expressão gentil, acolhedor para crianças pequenas. Sem texto.`,
+    passos:IMG_PASSOS("")};
+  if (est.modo === "brinquedo") return {titulo:"Do brinquedo ao personagem, em inglês", ajuste:true,
+    en:`Turn this toy from the photo into a soft 3D animated children's cartoon character, keeping exactly its colors, shape, patches and details, so the child recognizes it. Friendly gentle expression, full body, standing ${l.en}. Soft 3D rendering, pastel colors. No text. Vertical 9:16.`,
+    pt:`<b>Em português:</b> Transforme o brinquedo da foto num personagem de desenho 3D infantil, mantendo exatamente as cores, a forma, os remendos e os detalhes, para a criança reconhecer. Expressão gentil, corpo inteiro, ${l.ptl}. Sem texto.`,
+    passos:IMG_PASSOS(`<li>Tire a foto do brinquedo de frente, com luz de janela e fundo liso. Toque no <b>+</b> e anexe a foto.</li>`)};
+  if (est.modo === "ficha") return {titulo:"Sua ficha de vistas, em inglês",
+    en:`Character turnaround sheet of this exact same character ${nomeEn()}, same 3D style, same colors, same proportions, same face. Three full-body views side by side on plain soft light-grey background: front view, side view (profile facing right), and back view. Neutral standing pose, calm friendly expression, even studio lighting, clean character design sheet for animation, no text, no labels. Vertical 9:16.`,
+    pt:`<b>Em português:</b> Folha de vistas deste mesmo personagem (${nomePt()}), mesmo estilo, cores, proporções e rosto. Três vistas de corpo inteiro lado a lado, fundo cinza-claro: de frente, de lado e de costas. Pose neutra, luz de estúdio, sem texto.`,
+    passos:IMG_PASSOS(COM_REF.replace("referência</b> do personagem", "imagem do personagem</b> que você aprovou"))};
+  if (est.modo === "cena") return {titulo:"Sua cena, em inglês",
+    en:`Same 3D style and same character ${nomeEn()}, exactly as in the reference. ${ce.en}. ${gen(a.en)}. Soft 3D rendering, pastel colors, child-friendly. Original setting, no text. Vertical 9:16.`,
+    pt:`<b>Em português:</b> Mesmo estilo 3D e mesmo personagem (${nomePt()}), exatamente como na referência. ${ce.ptl}. ${genPt(a.ptl)}. Cores pastel, infantil, cenário original, sem texto.`,
+    passos:IMG_PASSOS(COM_REF)};
+  const fala = est.fala.trim() || "[FALA, até 20 palavras]";
+  const narra = v.id === "narradora";
+  const vozEn = narra ? `Voiceover only, no one on screen speaks: a warm, calm female storyteller voice, like reading a bedtime story, in Brazilian Portuguese. She says: "${fala}"`
+    : `${v.id === "menino" ? "His" : "Her"} voice: ${v.en}, in Brazilian Portuguese, natural lip movement. ${v.id === "menino" ? "He" : "She"} says: "${fala}"`;
+  return {titulo:"Seu pedido de animação, em inglês",
+    en:`Gentle 3D children's animation, same style and character as the image. ${gen(m.en)}. Slow, smooth camera. ${vozEn}`,
+    pt:`<b>Em português:</b> Animação 3D infantil suave, mesmo estilo e personagem da imagem. ${genPt(m.ptl)}. Câmera lenta e suave. ${narra ? "Só a narradora fala, ninguém mexe a boca: " + v.ptl : "A voz: " + v.ptl + ", em português do Brasil, boca sincronizada"}. ${narra ? "Ela" : "Fala"}: "${fala}".`,
+    passos:`<b>No Flow:</b><ol><li>Escolha <b>Vídeo</b>, <b>Frames</b>, modelo <b>Veo 3.1 - Lite</b>, <b>x1</b>, <b>9:16</b>.</li><li>Confira a linha "vai usar <b>10 créditos</b>". O modelo que vem marcado gasta mais.</li><li>Toque em <b>Início</b> e escolha a imagem da cena.</li><li>Cole o pedido e gere. Na conta grátis são 50 créditos por dia (até 5 cenas).</li><li>Ouça a fala inteira: se trocou palavra, ajuste a frase antes de gastar de novo.</li></ol>`};
+}
+
+function desenhar() {
+  $("modo").innerHTML = MODOS.map(x => `<button type="button" class="ficha" data-v="${x.id}" aria-pressed="${est.modo === x.id}"><b>${x.t}</b><i>${x.s}</i></button>`).join("");
+  $("modo").onclick = e => { const b = e.target.closest("button"); if (b) { est.modo = b.dataset.v; desenhar(); } };
+  fichas($("genero"), GENEROS, "genero"); fichas($("bicho"), BICHOS, "bicho"); fichas($("cor"), CORES, "cor");
+  fichas($("peca"), PECAS, "peca"); fichas($("lugar"), LUGARES, "lugar"); fichas($("cenario"), CENARIOS, "cenario");
+  fichas($("acao"), ACOES, "acao"); fichas($("mov"), MOVS, "mov"); fichas($("voz"), VOZES, "voz");
+  const vis = CAMPOS[est.modo];
+  ["Nome","Genero","Bicho","Cor","Peca","Lugar","Cenario","Acao","Mov","Voz","Fala"].forEach(k => $("fs" + k).hidden = !vis.includes(k));
+  const md = achar(MODOS, est.modo);
+  $("avisoModo").textContent = {
+    nasce:"Comece aqui. Quando gostar do personagem, salve a imagem: ela vira a referência de todas as outras.",
+    brinquedo:"Para assistir em casa, com a família. Personagem de marca famosa (de desenho, de filme ou de loja) não pode ir para canal.",
+    ficha:"Faça a ficha logo depois do personagem nascer. É ela que segura o mesmo rosto em todas as cenas.",
+    cena:"Anexe a referência antes de colar. Personagem sem referência muda de cara.",
+    animar:"Anime só depois de aprovar a imagem da cena: a imagem é grátis, o vídeo custa 10 créditos."
+  }[est.modo] + ` (aula ${md.aula})`;
+  const n = palavras(est.fala);
+  $("conta").textContent = est.fala.trim() ? `${n} de 20 palavras` : ""; $("conta").classList.toggle("passou", n > 20);
+  const p = montar();
+  $("tituloBilhete").textContent = p.titulo; $("en").textContent = p.en; $("pt").innerHTML = p.pt; $("passos").innerHTML = p.passos;
+  $("ajuste").hidden = !p.ajuste;
+  $("enAjuste").textContent = "Make it a stylized soft 3D animated cartoon character, not a real toy photo: smooth simplified shapes, a cute cartoon face with a small happy smile. Keep the colors and the marks of the toy. Soft 3D rendering, pastel colors.";
+  try { localStorage.setItem("pedido-historias", JSON.stringify(est)); } catch (e) {}
+}
+
+$("nome").value = est.nome; $("fala").value = est.fala;
+$("nome").oninput = e => { est.nome = e.target.value; desenhar(); };
+$("fala").oninput = e => { est.fala = e.target.value; desenhar(); };
+
+function copiar(texto, botao, rotulo) {
+  const ok = () => { botao.textContent = "Copiado! Agora cole no Flow"; botao.classList.add("feito"); setTimeout(() => { botao.textContent = rotulo; botao.classList.remove("feito"); }, 2200); };
+  const reserva = () => { const t = document.createElement("textarea"); t.value = texto; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); ok(); } catch (e) {} t.remove(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok, reserva); else reserva();
+}
+$("copiar").onclick = () => copiar($("en").textContent, $("copiar"), "Copiar o pedido");
+$("copiarAjuste").onclick = () => copiar($("enAjuste").textContent, $("copiarAjuste"), "Copiar o ajuste");
+$("copiarLivre").onclick = () => {
+  const cena = $("livre").value.trim();
+  if (!cena) { $("livre").focus(); return; }
+  const msg = `Traduza para o inglês, como um pedido de imagem para o Google Flow, esta cena de desenho infantil: "${cena}".\nSiga estas regras:\n1. Comece com "Same 3D style and same character ${nomeEn()}, exactly as in the reference."\n2. Descreva o lugar com 3 ou 4 detalhes e a luz, e depois o que o personagem está fazendo.\n3. Nada que assuste criança pequena.\n4. Termine com: "Soft 3D rendering, pastel colors, child-friendly. Original setting, no text. Vertical 9:16."\nResponda só com o pedido em inglês, sem explicação.`;
+  copiar(msg, $("copiarLivre"), "Copiar a mensagem para o ChatGPT");
+};
+desenhar();
+}
+</script>
+</body>
+</html>
