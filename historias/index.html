@@ -7,7 +7,7 @@
 <meta name="description" content="Aprenda, em português e passo a passo, a criar um personagem infantil que não muda de rosto, escrever a história e montar um episódio inteiro com inteligência artificial. Para a sua família ou para o seu canal, sem saber desenhar.">
 <meta property="og:title" content="Um desenho animado feito por você.">
 <meta property="og:description" content="Curso Histórias Infantis com IA: 27 aulas em português, do personagem ao episódio.">
-<meta property="og:image" content="midia/tito-poster.jpg">
+<meta property="og:image" content="midia/vsl-poster.jpg">
 <meta name="theme-color" content="#16213a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,8 @@
 <style>
 /*
   Página de vendas do curso Histórias Infantis com IA (04/12/2026), no molde da página da Bia.
+  07/12/2026 (pedido dele): VSL da Laura no herói, no molde da página da ToonBee e da do Mídia da Igreja; o anúncio 4
+  ("O desenho do seu filho ganha vida") traz para cá, por isso o título continua a promessa dele. Seção do miniapp.
   Pedido dele em 04/12: o link da bio do Instagram leva para cá, e não para o site geral.
   Regras de conteúdo (decididas pelo dono): nada de promessa de renda nem de monetização;
   escassez só a real (não há data de fim do lançamento, então a página não inventa uma);
@@ -44,7 +46,19 @@ a{color:inherit}
 .heroi::after{content:"";position:absolute;width:520px;height:520px;left:-200px;bottom:-300px;border-radius:50%;
   background:radial-gradient(circle,rgba(242,143,181,.22),transparent 65%)}
 .heroi .wrap{display:grid;gap:40px;align-items:center;position:relative;z-index:1}
-@media(min-width:900px){.heroi .wrap{grid-template-columns:1.15fr .85fr}}
+.heroi .wrap{text-align:center;justify-items:center;gap:0}
+.heroi h1{font-size:clamp(46px,8.4vw,96px)}
+.heroi p.sub{margin-inline:auto;max-width:44ch}
+.tela{margin:34px auto 0;width:100%;max-width:860px;position:relative;border-radius:20px;overflow:hidden;background:#000;
+  box-shadow:0 0 0 1px rgba(255,201,60,.3),0 40px 90px rgba(0,0,0,.55);aspect-ratio:1248/704}
+.tela video{width:100%;height:100%;object-fit:cover}
+.tela .play{position:absolute;inset:0;border:0;cursor:pointer;display:grid;place-items:start center;padding-top:14px;
+  background:linear-gradient(rgba(0,0,0,.35),transparent 30%);color:#fff}
+.tela .play span{display:inline-flex;align-items:center;gap:10px;background:var(--ipe);color:var(--noite);font-family:var(--display);font-weight:800;font-size:20px;
+  padding:9px 20px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+@media(max-width:600px){.tela .play span{font-size:16px;padding:7px 16px}}
+.tela.tocando .play{display:none}
+.feito-ia{margin-top:10px;font-size:13px;color:#a6a091}
 .selo{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(253,247,236,.25);border-radius:99px;padding:6px 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#ffe3a1}
 .selo i{width:8px;height:8px;border-radius:50%;background:var(--rosa);box-shadow:0 0 0 4px rgba(242,143,181,.2)}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(50px,9.5vw,108px);line-height:.92;letter-spacing:-.02em;margin:22px 0 18px}
@@ -92,7 +106,10 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,5.4vw,62px);l
 .prova{background:var(--noite);color:var(--papel)}
 .prova .sobre{color:#ffe3a1}
 .prova .lead{color:#cdc6b6}
-.cenas{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px}
+.episodio{display:grid;gap:36px;align-items:center;margin-top:36px}
+@media(min-width:860px){.episodio{grid-template-columns:.8fr 1.2fr}}
+.episodio .celular{transform:rotate(-2deg)}
+.cenas{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media(min-width:760px){.cenas{grid-template-columns:repeat(4,1fr)}}
 .cenas figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:9/15}
 .cenas figure:nth-child(even){transform:translateY(22px)}
@@ -104,6 +121,18 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,5.4vw,62px);l
 .segredo h3{font-family:var(--display);font-size:clamp(30px,4vw,44px);line-height:1.02;margin-bottom:12px}
 .segredo p{color:#d9d2c3;max-width:48ch}
 .nota-prova{margin-top:40px;font-size:15px;color:#a6a091}
+
+/* miniapp */
+.app{background:var(--papel-2)}
+.app .wrap{display:grid;gap:36px;align-items:center}
+@media(min-width:860px){.app .wrap{grid-template-columns:1.1fr .9fr}}
+.app h2 em{font-style:normal;color:var(--cerrado)}
+.app ul{list-style:none;display:grid;gap:10px;margin-top:18px}
+.app li{padding-left:30px;position:relative;font-size:17px}
+.app li::before{content:"✓";position:absolute;left:0;font-weight:800;color:var(--cerrado)}
+.app .fone{justify-self:center;width:min(300px,78vw);border-radius:38px;padding:9px;background:#2a3045;box-shadow:0 30px 70px rgba(22,33,58,.3);transform:rotate(2deg)}
+.app .fone img{border-radius:30px;width:100%;height:auto}
+.app .exclusivo{display:inline-block;background:var(--noite);color:var(--ipe);font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:8px}
 
 /* módulos */
 .modulos{display:grid;gap:18px;margin-top:40px}
@@ -191,19 +220,17 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <header class="heroi">
   <div class="wrap">
-    <div>
-      <span class="selo entra d1"><i></i> feito com inteligência artificial</span>
-      <h1 class="entra d2">Um desenho animado<span>feito por você.</span></h1>
-      <p class="sub entra d3">Aprenda, em português e passo a passo, a criar <strong>um personagem que não muda de rosto</strong>, escrever a história e montar o episódio inteiro com inteligência artificial. Para a sua família ou para o seu canal, mesmo sem saber desenhar.</p>
-      <a class="cta entra d4 js-checkout" href="#oferta">Quero criar o meu
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <p class="preco-linha entra d5">Lançamento: <b>R$ 27,90</b> · 27 aulas liberadas no dia da compra</p>
+    <span class="selo entra d1"><i></i> Histórias Infantis com IA</span>
+    <h1 class="entra d2">O desenho do seu filho<span>vira desenho animado.</span></h1>
+    <p class="sub entra d3">Aprenda, em português e passo a passo, a criar <strong>um personagem que não muda de rosto</strong>, escrever a história com o nome da criança e montar o episódio inteiro com inteligência artificial. Mesmo sem saber desenhar.</p>
+    <div class="tela entra d3" id="tela">
+      <video id="video" src="midia/vsl.mp4" poster="midia/vsl-poster.jpg" playsinline preload="metadata" muted autoplay loop></video>
+      <button class="play" id="play" aria-label="Assistir ao vídeo com som"><span>▶ Toque para ouvir</span></button>
     </div>
-    <div class="celular entra d3" id="celular">
-      <span class="etiqueta-ia">feito com IA</span>
-      <video id="video" src="midia/tito-ep01.mp4" poster="midia/tito-poster.jpg" playsinline preload="metadata"></video>
-      <button class="play" id="play" aria-label="Assistir ao episódio com som"><span>▶ Assista ao episódio</span></button>
-    </div>
+    <p class="feito-ia">feito com IA</p>
+    <a class="cta entra d4 js-checkout" href="#oferta">Quero criar o meu
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="preco-linha entra d5">Lançamento: <b>R$ 27,90</b> · 27 aulas liberadas no dia da compra</p>
   </div>
 </header>
 
@@ -218,16 +245,41 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </div>
 </section>
 
+<section class="app">
+  <div class="wrap">
+    <div>
+      <span class="exclusivo">Vem junto com o curso</span>
+      <p class="sobre">Não sabe inglês? Não tem problema</p>
+      <h2>O pedido em inglês sai pronto, <em>no seu celular.</em></h2>
+      <p class="lead">A inteligência artificial desenha melhor quando o pedido está em inglês. Por isso o curso vem com um miniapp: você toca nas opções em português e o pedido aparece escrito em inglês, pronto para copiar e colar no Google Flow.</p>
+      <ul>
+        <li>O personagem novo: o bicho, as cores e a peça que ele nunca tira</li>
+        <li>O brinquedo do seu filho virando personagem, a partir de uma foto</li>
+        <li>A ficha de vistas, as cenas da história e a animação com a fala</li>
+        <li>A tradução em português embaixo, para você saber o que está pedindo</li>
+      </ul>
+    </div>
+    <div class="fone"><img src="midia/miniapp.jpg" alt="O miniapp no celular: o pedido do personagem pronto em inglês, com o botão Copiar o pedido e a tradução em português" loading="lazy"></div>
+  </div>
+</section>
+
 <section class="prova">
   <div class="wrap">
     <p class="sobre">A prova é o Tito</p>
     <h2>Este episódio foi feito com o método do curso.</h2>
     <p class="lead">O Tito é um tatu-bola que vira bolinha quando tem medo. No episódio "O barulho do trovão", a Vó Ita ensina a contar devagar até o barulho passar. O mesmo rosto em todas as cenas, com as vozes dos personagens e a narração.</p>
+    <div class="episodio">
+      <div class="celular" id="celular">
+        <span class="etiqueta-ia">feito com IA</span>
+        <video id="ep" src="midia/tito-ep01.mp4" poster="midia/tito-poster.jpg" playsinline preload="metadata"></video>
+        <button class="play" id="playEp" aria-label="Assistir ao episódio com som"><span>▶ Assista ao episódio</span></button>
+      </div>
     <div class="cenas">
       <figure><img src="midia/cena-1.jpg" alt="O Tito no campo do cerrado" loading="lazy"><figcaption>o personagem</figcaption></figure>
       <figure><img src="midia/cena-2.jpg" alt="O Tito vira bolinha de medo, ao lado da Vó Ita" loading="lazy"><figcaption>a emoção</figcaption></figure>
       <figure><img src="midia/cena-3.jpg" alt="A Lia, uma arara-azul, na janela" loading="lazy"><figcaption>a turma</figcaption></figure>
       <figure><img src="midia/cena-4.jpg" alt="O Tito, a Vó Ita e a Lia olham o arco-íris" loading="lazy"><figcaption>o final feliz</figcaption></figure>
+    </div>
     </div>
     <div class="segredo">
       <img src="midia/tito-vistas.jpg" alt="A ficha do Tito: de frente, de lado e de costas" loading="lazy">
@@ -289,6 +341,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <ul class="inclui">
           <li>27 aulas em 6 módulos<small>todas liberadas no dia da compra</small></li>
           <li>Pedido pronto para copiar em cada aula<small>você troca o que está entre colchetes e cola</small></li>
+          <li>Miniapp que monta o pedido em inglês<small>você escolhe em português, ele escreve em inglês</small></li>
           <li>Caderno de pedidos em PDF<small>para consultar no celular</small></li>
           <li>O livro do episódio do Tito em PDF<small>para ver como a mesma história vira livro</small></li>
         </ul>
@@ -328,6 +381,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <h2>Antes de você decidir</h2>
     <details><summary>Preciso saber desenhar?</summary><p>Não. Você descreve o personagem com palavras e a inteligência artificial desenha. O curso ensina a manter o mesmo rosto em todas as cenas.</p></details>
     <details><summary>Posso fazer um episódio com o personagem favorito do meu filho?</summary><p>Para assistir em casa, com a família, pode: a aula "O personagem do seu filho ganha vida" ensina a partir de uma foto do brinquedo ou do desenho. Personagem de marca famosa nunca deve ir para canal nem ser vendido. Para publicar, você cria um personagem seu, e o curso ensina como.</p></details>
+    <details><summary>Preciso saber inglês?</summary><p>Não. O miniapp do curso monta o pedido em inglês a partir das suas escolhas em português, e mostra a tradução embaixo. É só copiar e colar.</p></details>
     <details><summary>Preciso de computador?</summary><p>Não. O Google Flow funciona no navegador do celular ou do computador, e a montagem do episódio é no CapCut, que é grátis.</p></details>
     <details><summary>Vou gastar dinheiro com ferramentas?</summary><p>As imagens são grátis. Animar as cenas usa os créditos do plano do Google. A aula do Flow mostra a regra do crédito antes de qualquer gasto.</p></details>
     <details><summary>O curso garante que meu canal vai ser monetizado?</summary><p>Não. Nenhum curso pode garantir isso. O que ele faz é mostrar, com a fonte oficial, o que o YouTube aceita e o que derrubou canais infantis de IA, para você não cometer esses erros.</p></details>
@@ -360,11 +414,15 @@ document.querySelectorAll(".js-checkout").forEach(function (a) {
   if (!a.closest(".heroi")) a.href = CHECKOUT;
 });
 
-var cel = document.getElementById("celular"), vid = document.getElementById("video");
+var tela = document.getElementById("tela"), vid = document.getElementById("video");
 document.getElementById("play").addEventListener("click", function () {
-  cel.classList.add("tocando"); vid.controls = true; vid.muted = false; vid.play();
+  tela.classList.add("tocando"); vid.loop = false; vid.currentTime = 0; vid.controls = true; vid.muted = false; vid.play();
 });
-vid.addEventListener("ended", function () { document.getElementById("oferta").scrollIntoView({behavior: "smooth"}); });
+vid.addEventListener("ended", function () { if (!vid.loop) document.getElementById("oferta").scrollIntoView({behavior: "smooth"}); });
+var cel = document.getElementById("celular"), ep = document.getElementById("ep");
+document.getElementById("playEp").addEventListener("click", function () {
+  vid.pause(); cel.classList.add("tocando"); ep.controls = true; ep.muted = false; ep.play();
+});
 
 var fixo = document.getElementById("fixo"), heroi = document.querySelector(".heroi");
 new IntersectionObserver(function (e) { fixo.classList.toggle("mostra", !e[0].isIntersecting); }).observe(heroi);
